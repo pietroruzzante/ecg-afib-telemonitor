@@ -8,7 +8,9 @@ Built for my Bachelor thesis in **Biomedical Engineering** (University of Padua,
 
 ![System overview](docs/system_overview.png)
 
-![3D model](docs/images/device_3d_model.png) 
+*Left: 3D model of the enclosure. Right: the prototype with the lid open.*
+
+![Prototype](docs/images/prototype_overview.png)
 
 ## Why this project
 
@@ -60,8 +62,6 @@ The perceptron separates the two classes in the (RR standard deviation, mean BPM
 | SparkFun AD8232 breakout | ECG analog front end |
 | 16×2 LCD (4-bit parallel) | User interface |
 | 9 V battery + two AMS1117 regulators | Power (5 V and 3.3 V rails) |
-
-![Internals](docs/images/prototype_internals.png) 
 
 Circuit schematic:
 
