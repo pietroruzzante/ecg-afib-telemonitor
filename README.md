@@ -8,6 +8,8 @@ Built for my Bachelor thesis in **Biomedical Engineering** (University of Padua,
 
 ![System overview](docs/system_overview.png)
 
+![3D model](docs/images/device_3d_model.png) 
+
 ## Why this project
 
 AF appears in roughly 30–50 % of patients in the week after cardiac surgery, for causes that are still not fully understood, and standard Holter monitors are bulky and record only for a fixed time. The idea was a small, battery-powered device that a patient can use at home, with the diagnosis computed locally and only a result flag sent over the network, which keeps the data exchange minimal and privacy-friendly.
@@ -59,9 +61,7 @@ The perceptron separates the two classes in the (RR standard deviation, mean BPM
 | 16×2 LCD (4-bit parallel) | User interface |
 | 9 V battery + two AMS1117 regulators | Power (5 V and 3.3 V rails) |
 
-| 3D model of the enclosure | Prototype internals |
-|---|---|
-| ![3D model](docs/images/device_3d_model.png) | ![Internals](docs/images/prototype_internals.png) |
+![Internals](docs/images/prototype_internals.png) 
 
 Circuit schematic:
 
