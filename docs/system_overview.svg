@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="1240" height="640" fill="#ffffff"/>
+  <text x="620" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Portable ECG device for post-operative atrial fibrillation telemonitoring</text>
+  <text x="620" y="64" text-anchor="middle" font-size="14" fill="#64748b">Arduino Nano 33 IoT prototype · on-device classification · cloud alert</text>
+
+  <!-- zone labels -->
+  <rect x="30" y="90" width="230" height="250" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="145" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">1 · ACQUISITION (analog)</text>
+  <rect x="290" y="90" width="660" height="250" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="620" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2 · PROCESSING (60 s window · filtering in MATLAB, detection + classifier on Arduino)</text>
+  <rect x="980" y="90" width="230" height="250" rx="14" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="1095" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">3 · OUTPUT</text>
+
+  <!-- acquisition -->
+  <rect x="50" y="135" width="190" height="60" rx="10" fill="#fff" stroke="#94a3b8"/>
+  <text x="145" y="160" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Patient</text>
+  <text x="145" y="180" text-anchor="middle" font-size="12" fill="#64748b">3 electrodes (RA, LA, RL)</text>
+  <rect x="50" y="245" width="190" height="75" rx="10" fill="#fff" stroke="#94a3b8"/>
+  <text x="145" y="270" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">AD8232 front end</text>
+  <text x="145" y="290" text-anchor="middle" font-size="12" fill="#64748b">instrumentation amp, gain ~1100</text>
+  <text x="145" y="306" text-anchor="middle" font-size="12" fill="#64748b">band-pass 0.5–40 Hz, lead-off</text>
+  <line x1="145" y1="195" x2="145" y2="243" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- processing row 1 -->
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="310" y="140" width="120" height="70" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="370" y="168" font-weight="600">10-bit ADC</text><text x="370" y="188" font-size="11" fill="#64748b">~200 Hz sampling</text>
+    <rect x="450" y="140" width="120" height="70" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="510" y="168" font-weight="600">Notch 50 Hz</text><text x="510" y="188" font-size="11" fill="#64748b">mains noise</text>
+    <rect x="590" y="140" width="120" height="70" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="650" y="168" font-weight="600">High-pass 2.9 Hz</text><text x="650" y="188" font-size="11" fill="#64748b">attenuate T wave</text>
+    <rect x="730" y="140" width="100" height="70" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="780" y="168" font-weight="600">Band-pass</text><text x="780" y="188" font-size="11" fill="#64748b">~13 Hz (QRS)</text>
+    <rect x="850" y="140" width="90" height="70" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="895" y="168" font-weight="600">d/dt + |x|</text><text x="895" y="188" font-size="11" fill="#64748b">emphasise R</text>
+  </g>
+  <!-- row 2 -->
+  <g font-size="13" text-anchor="middle" fill="#0f172a">
+    <rect x="850" y="240" width="90" height="80" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="895" y="268" font-weight="600">R-peak</text><text x="895" y="286" font-weight="600">detection</text><text x="895" y="304" font-size="11" fill="#64748b">threshold</text>
+    <rect x="690" y="240" width="140" height="80" rx="10" fill="#fff" stroke="#60a5fa"/>
+    <text x="760" y="268" font-weight="600">RR statistics</text><text x="760" y="288" font-size="11" fill="#64748b">mean BPM</text><text x="760" y="304" font-size="11" fill="#64748b">std of RR (running update)</text>
+    <rect x="510" y="240" width="160" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="590" y="268" font-weight="700">Perceptron</text><text x="590" y="288" font-size="11" fill="#1e3a8a">w·[std, BPM] + b → sigmoid</text><text x="590" y="304" font-size="11" fill="#1e3a8a">y &gt; 0.5 → possible AF</text>
+  </g>
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="430" y1="175" x2="448" y2="175"/><line x1="570" y1="175" x2="588" y2="175"/>
+    <line x1="710" y1="175" x2="728" y2="175"/><line x1="830" y1="175" x2="848" y2="175"/>
+    <line x1="895" y1="210" x2="895" y2="238"/><line x1="850" y1="280" x2="832" y2="280"/>
+    <line x1="690" y1="280" x2="672" y2="280"/>
+  </g>
+  <path d="M240 282 L270 282 L270 175 L308 175" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <!-- output -->
+  <rect x="1000" y="140" width="190" height="70" rx="10" fill="#fff" stroke="#4ade80"/>
+  <text x="1095" y="168" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">16×2 LCD</text>
+  <text x="1095" y="188" text-anchor="middle" font-size="12" fill="#64748b">guided steps for the patient</text>
+  <rect x="1000" y="240" width="190" height="80" rx="10" fill="#fff" stroke="#4ade80"/>
+  <text x="1095" y="268" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Arduino IoT Cloud (Wi-Fi)</text>
+  <text x="1095" y="288" text-anchor="middle" font-size="12" fill="#64748b">boolean flag, AES-256 transport</text>
+  <text x="1095" y="305" text-anchor="middle" font-size="12" fill="#64748b">dashboard LED: green / red</text>
+  <path d="M510 280 L480 280 L480 385 L975 385 L975 280 L998 280" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="800" y="402" text-anchor="middle" font-size="12" fill="#64748b">diagnosis flag</text>
+  <path d="M1095 210 L1095 238" stroke="none"/>
+
+  <!-- clinician -->
+  <rect x="860" y="420" width="330" height="90" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="1025" y="452" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Clinician dashboard</text>
+  <text x="1025" y="474" text-anchor="middle" font-size="12" fill="#64748b">red LED = possible atrial fibrillation → follow-up exam</text>
+  <text x="1025" y="492" text-anchor="middle" font-size="12" fill="#64748b">one LED per patient</text>
+  <line x1="1095" y1="320" x2="1095" y2="418" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- training box -->
+  <rect x="30" y="420" width="780" height="150" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="50" y="446" font-size="13" font-weight="700" fill="#a16207">OFFLINE TRAINING (MATLAB Deep Learning Toolbox)</text>
+  <g font-size="13" fill="#0f172a">
+    <rect x="50" y="460" width="210" height="85" rx="10" fill="#fff" stroke="#facc15"/>
+    <text x="155" y="486" text-anchor="middle" font-weight="600">Synthetic dataset</text>
+    <text x="155" y="506" text-anchor="middle" font-size="11" fill="#64748b">1,500 samples sampled from the</text>
+    <text x="155" y="522" text-anchor="middle" font-size="11" fill="#64748b">BPM / RR-std distributions of a</text>
+    <text x="155" y="538" text-anchor="middle" font-size="11" fill="#64748b">published AF detection study</text>
+    <rect x="300" y="460" width="210" height="85" rx="10" fill="#fff" stroke="#facc15"/>
+    <text x="405" y="486" text-anchor="middle" font-weight="600">Perceptron training</text>
+    <text x="405" y="506" text-anchor="middle" font-size="11" fill="#64748b">70 / 15 / 15 train–val–test split</text>
+    <text x="405" y="522" text-anchor="middle" font-size="11" fill="#64748b">94.9% overall accuracy</text>
+    <text x="405" y="538" text-anchor="middle" font-size="11" fill="#64748b">(on the synthetic data)</text>
+    <rect x="550" y="460" width="240" height="85" rx="10" fill="#fff" stroke="#facc15"/>
+    <text x="670" y="486" text-anchor="middle" font-weight="600">Weights + bias exported</text>
+    <text x="670" y="506" text-anchor="middle" font-size="11" fill="#64748b">pasted into the Arduino sketch as</text>
+    <text x="670" y="522" text-anchor="middle" font-size="11" fill="#64748b">a linear function + sigmoid:</text>
+    <text x="670" y="538" text-anchor="middle" font-size="11" fill="#64748b">no ML runtime on the device</text>
+  </g>
+  <g stroke="#334155" stroke-width="2" marker-end="url(#a)"><line x1="260" y1="502" x2="298" y2="502"/><line x1="510" y1="502" x2="548" y2="502"/></g>
+  <path d="M670 460 L670 345 L590 345 L590 322" stroke="#a16207" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+  <text x="620" y="600" text-anchor="middle" font-size="12" fill="#94a3b8">Bachelor thesis in Biomedical Engineering, University of Padua (2023). Research prototype, not a medical device.</text>
+</svg>
